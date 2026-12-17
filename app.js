@@ -1,15 +1,6 @@
 (() => {
   const $ = (s) => document.querySelector(s);
   const root = document.documentElement;
-  const theme = $('#theme-toggle');
-  function setTheme(v) {
-    root.dataset.theme = v;
-    theme.firstElementChild.textContent = v === 'dark' ? '☼' : '☾';
-    theme.setAttribute('aria-label', 'Switch to ' + (v === 'dark' ? 'light' : 'dark') + ' theme');
-    try { localStorage.setItem('portfolio-theme', v); } catch {}
-  }
-  try { setTheme(localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'); } catch { setTheme('dark'); }
-  theme.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
   const menu = $('#menu-toggle'), nav = $('#nav');
   function menuState(open) {
     nav.classList.toggle('open', open);
@@ -20,27 +11,6 @@
   menu.addEventListener('click', () => menuState(menu.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) menuState(false); });
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && nav.classList.contains('open')) {menuState(false); menu.focus();} });
-  const tabs = Array.from(document.querySelectorAll('[role=tab]'));
-  function selectTab(tab, focus = false) {
-    tabs.forEach(t => {
-      const active = t === tab;
-      t.setAttribute('aria-selected', String(active));
-      t.tabIndex = active ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !active;
-    });
-    if (focus) tab.focus();
-  }
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectTab(tab));
-    tab.addEventListener('keydown', e => {
-      let target;
-      if(e.key === 'ArrowRight') target = tabs[(i+1)%tabs.length];
-      if(e.key === 'ArrowLeft') target = tabs[(i+tabs.length-1)%tabs.length];
-      if(e.key === 'Home') target = tabs[0];
-      if(e.key === 'End') target = tabs[tabs.length-1];
-      if (target) { e.preventDefault(); selectTab(target, true); }
-    });
-  });
   const curated = ['vivian-ai-research','gicleeclub-mcp','digitangels','studiobetonika','notallbeige','artbritannia','alex-severino.github.io','codaisseur-multiplayer-game','alex-severino'];
   const descriptions = {
     'vivian-ai-research':'Experiments in retrieval, citation verification, agent orchestration and evaluation.',
@@ -100,4 +70,35 @@
     } catch { /* Local snapshot remains available when the API is unavailable. */ }
   }
   refresh();
+  // Project thumbnails: load and loop only while on screen; posters stay for reduced motion.
+  const videos = Array.from(document.querySelectorAll('video[data-src]'));
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (videos.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting && !still.matches) {
+        if (!v.src) v.src = v.dataset.src;
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+      } else if (!v.paused) v.pause();
+    }), { rootMargin: '120px 0px', threshold: 0.15 });
+    videos.forEach(v => io.observe(v));
+  }
+  if ('IntersectionObserver' in window) {
+    // Vivian thumbnail (ported from the Digitangels site): the V inks in as its colour plates slide into register.
+    document.querySelectorAll('.vv').forEach(el => {
+      el.classList.add('armed');
+      const print = () => { el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in'); };
+      new IntersectionObserver(([e]) => {
+        el.classList.toggle('is-live', e.isIntersecting);
+        if (e.isIntersecting && !el.classList.contains('is-in')) print();
+      }, { threshold: 0.2 }).observe(el);
+      const card = el.closest('.feature');
+      if (card) card.addEventListener('pointerenter', print);
+    });
+    // Lab charts grow once when they come into view.
+    document.querySelectorAll('.labs').forEach(el => {
+      el.classList.add('armed');
+      const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('in'); o.disconnect(); } }, { threshold: 0.2 });
+      o.observe(el);
+    });
+  }
 })();

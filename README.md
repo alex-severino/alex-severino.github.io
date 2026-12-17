@@ -9,9 +9,10 @@ A static site for GitHub Pages: no build step, no framework, no tracking.
 | Path | What it is |
 | --- | --- |
 | `index.html` | The portfolio page |
-| `style.css` | All styles: the dark green-and-lime theme (with a light-theme toggle) and responsive layout |
-| `app.js` | Navigation, theme toggle and the live repository catalogue |
-| `assets/` | Portrait, project images, favicon and link-preview image |
+| `style.css` | All styles: the dark green-and-lime theme, thumbnail animations and responsive layout |
+| `app.js` | Navigation, on-screen-only video playback, thumbnail and chart animations, and the live repository catalogue |
+| `assets/` | Portrait, favicon and link-preview image |
+| `assets/film/` | Muted looping project and service films (H.264 MP4) with poster frames, Lovelace app screens, MCP and Lovelace marks |
 | `favicon.svg` | Lime-dot icon |
 | `cv.html` | Web version of the CV, and the source the PDF is printed from |
 | `Alex-Severino-CV.pdf` | Downloadable CV (A4, two pages) |
