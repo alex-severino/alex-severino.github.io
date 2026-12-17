@@ -6,10 +6,12 @@
     nav.classList.toggle('open', open);
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    menu.textContent = open ? 'Close' : 'Menu';
+    document.documentElement.classList.toggle('nav-open', open);
   }
   menu.addEventListener('click', () => menuState(menu.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) menuState(false); });
+  document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !nav.contains(e.target) && !menu.contains(e.target)) menuState(false); });
+  matchMedia('(min-width: 801px)').addEventListener('change', (m) => { if (m.matches) menuState(false); });
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && nav.classList.contains('open')) {menuState(false); menu.focus();} });
   const curated = ['vivian-ai-research','gicleeclub-mcp','digitangels','studiobetonika','notallbeige','artbritannia','alex-severino.github.io','codaisseur-multiplayer-game','alex-severino'];
   const descriptions = {
