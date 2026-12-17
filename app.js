@@ -91,7 +91,7 @@
         el.classList.toggle('is-live', e.isIntersecting);
         if (e.isIntersecting && !el.classList.contains('is-in')) print();
       }, { threshold: 0.2 }).observe(el);
-      const card = el.closest('.feature');
+      const card = el.closest('.work-card, .feature');
       if (card) card.addEventListener('pointerenter', print);
     });
     // Lab charts grow once when they come into view.

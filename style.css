@@ -100,3 +100,11 @@ video{display:block;width:100%;max-width:100%}
 @media(prefers-reduced-motion:reduce){.mcp-image{animation:none}}
 .link-stack.link-grid{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 28px;align-items:start}
 @media(max-width:440px){.link-stack.link-grid{grid-template-columns:1fr}}
+/* Digitangels: one large service card */
+.service-feature .feature-art{aspect-ratio:16/9;min-height:0;align-self:center}
+.service-feature .feature-art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Vivian as a regular card; Ask-first film above the labs */
+.card-image.vv-art{background:#000}
+.card-image .vv{height:100%;min-height:0}
+.labs-film{aspect-ratio:1280/652;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#151e18;margin-bottom:18px}
+.labs-film video{width:100%;height:100%;object-fit:cover}
