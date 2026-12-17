@@ -9,15 +9,13 @@ A static site for GitHub Pages: no build step, no framework, no tracking.
 | Path | What it is |
 | --- | --- |
 | `index.html` | The portfolio page |
-| `assets/site.css` | All styles: the warm-paper and gradient visual system, motion, responsive layout |
-| `assets/site.js` | Intro, nav, scroll reveals, lazy video playback, cursor and magnetic effects, live repository catalogue |
-| `assets/film/` | Short muted project loops (H.264 MP4) and their poster frames |
-| `assets/img/` | Portrait cut-out, app screens, social image, touch icon |
+| `style.css` | All styles: the dark green-and-lime theme (with a light-theme toggle) and responsive layout |
+| `app.js` | Navigation, theme toggle and the live repository catalogue |
+| `assets/` | Portrait, project images, favicon and link-preview image |
+| `favicon.svg` | Lime-dot icon |
 | `cv.html` | Web version of the CV, and the source the PDF is printed from |
 | `Alex-Severino-CV.pdf` | Downloadable CV (A4, two pages) |
 | `404.html` | Not-found page |
-
-Videos load and play only when on screen. Everything respects `prefers-reduced-motion`, and the nav has a pause button for all animation.
 
 The repository section reads public repositories live from the GitHub API and falls back to a built-in list if the API is unavailable.
 
