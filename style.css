@@ -108,3 +108,25 @@ video{display:block;width:100%;max-width:100%}
 .card-image .vv{height:100%;min-height:0}
 .labs-film{aspect-ratio:1280/652;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#151e18;margin-bottom:18px}
 .labs-film video{width:100%;height:100%;object-fit:cover}
+.card-image{position:relative}
+.card-image .sb-logo{position:absolute;top:6%;left:4.5%;width:17%;height:auto;pointer-events:none}
+/* Kwalee: many games -> Almada -> few networks, traffic both ways (abstract, no internal detail) */
+.kw-image{background:radial-gradient(ellipse at 50% 50%,#1d2b1d,#121812 72%)}
+.kw{display:block;width:100%;height:100%}
+.kw-line{fill:none;stroke:#344035;stroke-width:1.2}
+.kw-line.g{stroke:#2c372d;stroke-width:.8}
+.kw-pulse{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:7 200;stroke-dashoffset:7;animation:kw-pulse 2.8s linear infinite;animation-delay:var(--d)}
+.kw-pulse.req{stroke:#c9d2c6}
+.kw-pulse.win{stroke:#d2f96f;stroke-width:2.4}
+@keyframes kw-pulse{0%{stroke-dashoffset:7;opacity:0}6%{opacity:1}52%{opacity:1}58%,100%{stroke-dashoffset:-100;opacity:0}}
+.kw-game{fill:#3c483d}
+.kw-game.served{animation:kw-served 2.8s linear infinite;animation-delay:var(--d)}
+@keyframes kw-served{0%,52%{fill:#3c483d}58%,78%{fill:#d2f96f}92%,100%{fill:#3c483d}}
+.kw-net{fill:#1b2a12;stroke:#d2f96f;stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:kw-net 2.8s ease-out infinite;animation-delay:var(--d)}
+@keyframes kw-net{0%{fill:#d2f96f;transform:scale(1.35)}25%,100%{fill:#1b2a12;transform:scale(1)}}
+.kw-label{font:500 17px "DM Sans",Arial,sans-serif;fill:#c9d2c6}
+.kw-core{fill:#1b2a12;stroke:#d2f96f;stroke-width:1.6}
+.kw-core-t{font:700 19px "Space Grotesk",Arial,sans-serif;fill:#d2f96f}
+.kw-core-s{font:500 11px "DM Sans",Arial,sans-serif;fill:#8b9a8d;letter-spacing:.06em;text-transform:uppercase}
+.kw-cap{font:500 13px "DM Sans",Arial,sans-serif;fill:#8b9a8d;letter-spacing:.04em}
+@media(prefers-reduced-motion:reduce){.kw-pulse,.kw-game.served,.kw-net{animation:none}.kw-pulse{opacity:0}}
