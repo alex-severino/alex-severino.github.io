@@ -11,26 +11,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap">
 <style>
-  :root{--ink:#17111C;--ink2:#4A4250;--ink3:#6E6573;--accent:#6B3FE0;--line:#E6DFE8;
-    --grad:linear-gradient(90deg,#3B6CFF 0%,#9A5CFF 30%,#FF4FB3 62%,#FF7A2E 90%,#FFB547 100%)}
+  :root{--ink:#101411;--ink2:#434f42;--ink3:#677764;--accent:#2f542c;--line:#d2d9ca;--lime:#d2f96f}
   *{box-sizing:border-box}
-  html{background:#F3EEE7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{background:#f7f5ed;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{margin:0;font-family:"Instrument Sans",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,4vw,40px);background:rgba(243,238,231,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,4vw,40px);background:rgba(247,245,237,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   .bar a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px}
   .back{border:1.5px solid var(--ink)}
-  .dl{color:#fff;background:var(--grad);box-shadow:0 10px 28px -10px rgba(255,79,179,.7)}
-  .sheet{width:210mm;max-width:calc(100% - 24px);margin:18px auto 60px;padding:13mm 14mm;background:#fff;border-radius:6px;box-shadow:0 30px 80px -40px rgba(40,10,60,.45)}
+  .dl{color:#172114;background:var(--lime);border:1.5px solid var(--ink)}
+  .sheet{width:210mm;max-width:calc(100% - 24px);margin:18px auto 60px;padding:13mm 14mm;background:#fff;border-radius:6px;box-shadow:0 30px 80px -40px rgba(16,20,17,.4)}
   header{position:relative;padding-bottom:9pt;margin-bottom:9pt}
-  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3pt;border-radius:3pt;background:var(--grad)}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3pt;border-radius:3pt;background:linear-gradient(90deg,var(--ink) 0 80%,var(--lime) 80%)}
   h1{margin:0;font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:750;font-stretch:85%;font-size:26pt;line-height:1;letter-spacing:-.02em}
   .title{margin:4pt 0 0;font-size:13pt;font-weight:650;color:var(--accent)}
   .focus{margin:2pt 0 0;font-size:10.4pt;color:var(--ink2)}
   .contact{margin:6pt 0 0;font-size:9.1pt;line-height:1.42;color:var(--ink2)}
   .contact a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:.6pt}
-  .contact a{white-space:nowrap}
-  .contact .sep{color:#B9AFBD;margin:0 4pt}
+  .contact a,.contact .nw{white-space:nowrap}
+  .contact .sep{color:#b9c2b7;margin:0 4pt}
   h2{margin:10pt 0 4pt;font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:700;font-stretch:90%;font-size:10.6pt;letter-spacing:.09em;text-transform:uppercase;display:flex;align-items:center;gap:8pt;break-after:avoid}
   h2::after{content:"";flex:1;height:.7pt;background:var(--line)}
   p,ul{margin:0}
@@ -42,7 +41,7 @@
   .ctx{margin-top:.5pt;font-size:8.8pt;font-stretch:96%;font-style:italic;color:var(--ink3);line-height:1.35}
   ul{padding:0;margin-top:2.5pt;list-style:none}
   li{position:relative;padding-left:10pt;font-size:9.2pt;line-height:1.36;margin-bottom:.8pt;font-stretch:96%;break-inside:avoid}
-  li::before{content:"";position:absolute;left:1.5pt;top:.55em;width:4pt;height:4pt;border-radius:50%;background:var(--grad)}
+  li::before{content:"";position:absolute;left:1.5pt;top:.55em;width:4pt;height:4pt;border-radius:50%;background:var(--accent)}
   .edu p{font-size:9.6pt;font-weight:600;margin-top:3pt}
   @page{size:A4;margin:10.5mm 12mm 10mm}
   @media print{
@@ -65,7 +64,8 @@
     <p class="title">AI &amp; ML Technical Product Lead</p>
     <p class="focus">Generative &amp; Agentic AI | Product Strategy &amp; Engineering Delivery | Data Platforms &amp; APIs</p>
     <p class="contact">
-      London, UK<span class="sep">|</span>+44 7533 084922<span class="sep">|</span><a href="mailto:alex.severino.work@gmail.com">alex.severino.work@gmail.com</a><span class="sep">|</span><a href="https://www.linkedin.com/in/alexseverinowork">linkedin.com/in/alexseverinowork</a><span class="sep">|</span><a href="https://github.com/alex-severino">github.com/alex-severino</a><span class="sep">|</span><a href="https://alex-severino.github.io">alex-severino.github.io</a><br>
+      London, UK<span class="sep">|</span><span class="nw">+44 7533 084922</span><span class="sep">|</span><a href="mailto:alex.severino.work@gmail.com">alex.severino.work@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/alexseverinowork">linkedin.com/in/alexseverinowork</a><span class="sep">|</span><a href="https://github.com/alex-severino">github.com/alex-severino</a><span class="sep">|</span><a href="https://alex-severino.github.io">alex-severino.github.io</a><br>
       Right to work: UK – Global Talent dependant; no sponsorship required<br>
       Languages: English, Dutch, Portuguese – native/bilingual; Spanish – full professional
     </p>
