@@ -102,3 +102,9 @@
     });
   }
 })();
+
+// Testimonials: Work / Mentorship links; underline follows the one clicked.
+(() => {
+  const links = [...document.querySelectorAll('.t-tabs a')];
+  links.forEach((a) => a.addEventListener('click', () => links.forEach((l) => l.toggleAttribute('aria-current', l === a))));
+})();
