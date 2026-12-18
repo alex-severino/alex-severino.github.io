@@ -29,7 +29,7 @@
   }
   function repoCard(repo){
     const a = element('a', '', 'repo-card'); a.href = 'https://github.com/alex-severino/' + encodeURIComponent(repo.name); a.target = '_blank'; a.rel = 'noopener noreferrer';
-    const h = element('h3', repo.name); const arrow = element('span','↗'); arrow.setAttribute('aria-hidden','true'); h.append(arrow);
+    const h = element('h3', repo.name); const arrow = element('span','','link-arrow link-arrow--ne'); arrow.setAttribute('aria-hidden','true'); h.append(arrow);
     const desc = element('p', repo.description || descriptions[repo.name] || 'Explore the source and repository details.');
     const meta = element('div','','repo-meta');
     meta.append(element('span', repo.language || 'Repository'));
