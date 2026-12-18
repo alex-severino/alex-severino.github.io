@@ -335,3 +335,11 @@ video{display:block;width:100%;max-width:100%}
 .ping{position:relative;width:10px;height:10px;flex-shrink:0;border-radius:50%;background:var(--accent)}.ping:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.ping:after{animation:none;opacity:0}}
+
+/* Cross-platform link arrows: CSS geometry, not Unicode emoji glyphs. */
+.link-arrow{display:inline-block;position:relative;width:.9em;height:.9em;vertical-align:-.05em;flex:none;color:inherit;transform:rotate(var(--arrow-angle, -45deg));}
+.link-arrow::before,.link-arrow::after{content:"";position:absolute;box-sizing:border-box;top:50%;}
+.link-arrow::before{left:.11em;width:.65em;height:.105em;background:currentColor;transform:translateY(-50%);}
+.link-arrow::after{right:.12em;width:.39em;height:.39em;border-top:.105em solid currentColor;border-right:.105em solid currentColor;transform:translateY(-50%) rotate(45deg);}
+.link-arrow--ne{--arrow-angle:-45deg}.link-arrow--se{--arrow-angle:45deg}.link-arrow--n{--arrow-angle:-90deg}.link-arrow--s{--arrow-angle:90deg}
+.repo-card h3 .link-arrow{margin-top:.13em;align-self:flex-start;}
