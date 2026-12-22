@@ -369,3 +369,8 @@ video{display:block;width:100%;max-width:100%}
 .stack-shipping h3{font-size:clamp(30px,3.3vw,48px);line-height:1.08}
 @media(min-width:801px) and (max-width:1100px){.nav-inner #nav{gap:10px}}
 @media(max-width:800px){.stack-shipping{margin-top:38px;padding-top:28px}.stack-shipping .section-heading{gap:14px}.nav-inner nav.open a:nth-child(9){transition-delay:.32s}}
+
+/* Official BeMore speaker cards: preserve full square artwork and typography. */
+.sp-thumb--official{aspect-ratio:1/1}
+.sp-thumb--official img{display:block;width:100%;height:100%;object-fit:contain}
+.sp-talk:hover .sp-thumb--official img{transform:none}
