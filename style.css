@@ -72,7 +72,7 @@ video{display:block;width:100%;max-width:100%}
 @keyframes mcp-glow{0%{background-position:0% 0%}100%{background-position:100% 100%}}
 
 /* Vivian Labs */
-.labs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .lab{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:28px 26px;display:flex;flex-direction:column;gap:12px}
 .lab-num{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .lab h3{font-size:clamp(26px,2.3vw,34px);font-weight:600;line-height:1.05}
@@ -381,6 +381,5 @@ video{display:block;width:100%;max-width:100%}
 .membership-list .sp-amb:last-child{margin-bottom:0}
 @media(max-width:1100px){.nav-inner nav.open a:nth-child(9){transition-delay:.32s}.nav-inner nav.open a:nth-child(10){transition-delay:.36s}}
 
-/* Preflight Engine results on its work card */
-.pf-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.pf-stats dt{font-family:var(--display);font-size:clamp(22px,2.2vw,30px);font-weight:600;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}.pf-stats dd{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:var(--sub)}
-@media(max-width:440px){.pf-stats{grid-template-columns:1fr;gap:10px}.pf-stats div{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline}.pf-stats dd{margin-top:0}}
+/* Product label on each lab */
+.lab-tag{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--sub);font-size:10.5px;letter-spacing:.1em;vertical-align:1px}.labs-links{display:flex;flex-wrap:wrap;gap:12px}
