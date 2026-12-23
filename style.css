@@ -319,3 +319,5 @@ video{display:block;width:100%;max-width:100%}
 
 /* Product label on each lab */
 .lab-tag{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--sub);font-size:10.5px;letter-spacing:.1em;vertical-align:1px}.labs-links{display:flex;flex-wrap:wrap;gap:12px}
+.nav-cv{font-weight:700;font-size:13px;color:var(--ink);white-space:nowrap;margin-right:8px;transition:color .2s}.nav-cv:hover{color:var(--accent)}
+@media(max-width:600px){.nav-inner nav a{font-size:clamp(23px,6.6vw,27px);padding:10px 0}}
