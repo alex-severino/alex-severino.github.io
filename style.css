@@ -72,7 +72,7 @@ video{display:block;width:100%;max-width:100%}
 @keyframes mcp-glow{0%{background-position:0% 0%}100%{background-position:100% 100%}}
 
 /* Vivian Labs */
-.labs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .lab{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:28px 26px;display:flex;flex-direction:column;gap:12px}
 .lab-num{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .lab h3{font-size:clamp(26px,2.3vw,34px);font-weight:600;line-height:1.05}
