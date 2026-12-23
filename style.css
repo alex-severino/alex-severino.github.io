@@ -207,7 +207,9 @@ video{display:block;width:100%;max-width:100%}
 .menu-toggle[aria-expanded="true"] .burger i:nth-child(1){top:6px;transform:rotate(45deg)}
 .menu-toggle[aria-expanded="true"] .burger i:nth-child(2){opacity:0}
 .menu-toggle[aria-expanded="true"] .burger i:nth-child(3){top:6px;transform:rotate(-45deg)}
-@media(max-width:800px){
+@media(max-width:1100px){
+  .brand>span:nth-child(2){display:inline}
+  .nav-contact{display:none}
   .menu-toggle{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;position:relative;z-index:30;background:var(--bg)}
   .menu-toggle[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
   .nav-open{overflow:hidden}
@@ -220,7 +222,7 @@ video{display:block;width:100%;max-width:100%}
   .nav-inner nav a:hover,.nav-inner nav a.active{color:var(--accent)}
   .nav-inner nav .nav-drawer-only{display:block;margin-top:auto;border-bottom:0;padding-top:28px;color:var(--accent)}
 }
-@media(max-width:800px) and (prefers-reduced-motion:reduce){.nav-inner nav,.nav-inner nav a,.burger i{transition:none!important}}
+@media(max-width:1100px) and (prefers-reduced-motion:reduce){.nav-inner nav,.nav-inner nav a,.burger i{transition:none!important}}
 /* Shipping log: GitHub + Vercel */
 .ship-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
 .ship-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:28px 30px;display:flex;flex-direction:column}
@@ -367,10 +369,14 @@ video{display:block;width:100%;max-width:100%}
 .stack-shipping{margin-top:52px;padding-top:38px;border-top:1px solid var(--line)}
 .stack-shipping .section-heading{margin-bottom:24px;gap:24px;align-items:end}
 .stack-shipping h3{font-size:clamp(30px,3.3vw,48px);line-height:1.08}
-@media(min-width:801px) and (max-width:1100px){.nav-inner #nav{gap:10px}}
+@media(min-width:1101px){.nav-inner #nav{gap:clamp(10px,1.15vw,18px)}}
 @media(max-width:800px){.stack-shipping{margin-top:38px;padding-top:28px}.stack-shipping .section-heading{gap:14px}.nav-inner nav.open a:nth-child(9){transition-delay:.32s}}
 
 /* Official BeMore speaker cards: preserve full square artwork and typography. */
 .sp-thumb--official{aspect-ratio:1/1}
 .sp-thumb--official img{display:block;width:100%;height:100%;object-fit:contain}
 .sp-talk:hover .sp-thumb--official img{transform:none}
+
+/* Membership affiliations */
+.membership-list .sp-amb:last-child{margin-bottom:0}
+@media(max-width:1100px){.nav-inner nav.open a:nth-child(9){transition-delay:.32s}.nav-inner nav.open a:nth-child(10){transition-delay:.36s}}
